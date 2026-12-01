@@ -24,3 +24,12 @@ CREATE INDEX inventory_parts_part_num_color_id_idx ON inventory_parts(part_num, 
 
 CREATE INDEX inventory_sets_inventory_id_idx ON inventory_sets(inventory_id);
 CREATE INDEX inventory_sets_set_num_idx ON inventory_sets(set_num);
+
+CREATE INDEX color_mappings_id_ext_system_idx ON color_mappings(id, ext_system, is_export_id);
+CREATE INDEX color_mappings_ext_system_ext_id_idx ON color_mappings(ext_system, ext_id, is_import_id);
+
+CREATE INDEX part_mappings_part_num_ext_system_idx ON part_mappings(part_num, ext_system, is_export_id);
+CREATE INDEX part_mappings_ext_system_ext_id_idx ON part_mappings(ext_system, ext_id, is_import_id);
+
+CREATE INDEX set_mappings_set_num_ext_system_idx ON set_mappings(set_num, ext_system);
+CREATE INDEX set_mappings_ext_system_ext_id_idx ON set_mappings(ext_system, ext_id);

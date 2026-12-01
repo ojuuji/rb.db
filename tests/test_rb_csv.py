@@ -16,7 +16,10 @@ class TestCsv():
         ('part_relationships', 'rel_type,child_part_num,parent_part_num'),
         ('parts', 'part_num,name,part_cat_id,part_material'),
         ('sets', 'set_num,name,year,theme_id,num_parts,img_url'),
-        ('themes', 'id,name,parent_id')
+        ('themes', 'id,name,parent_id'),
+        ('color_mappings', 'id,ext_system,ext_id,ext_descr,is_export_id,is_import_id'),
+        ('part_mappings', 'part_num,ext_system,ext_id,is_export_id,is_import_id'),
+        ('set_mappings', 'set_num,ext_system,ext_id'),
     ])
     def test_table_headers(self, table, headers):
         with open(f'{DATADIR}/{table}.csv', 'r', encoding='utf-8') as f:

@@ -14,7 +14,7 @@ mkdir -p data
 
 TS="$(date +%s)"
 
-for TABLE in {themes,colors,parts,part_{categories,relationships},elements,sets,minifigs,inventories,inventory_{parts,sets,minifigs}}.csv; do
+for TABLE in {themes,colors,parts,part_{categories,relationships},elements,sets,minifigs,inventories,inventory_{parts,sets,minifigs},{color,part,set}_mappings}.csv; do
 	if [[ -f data/$TABLE ]]; then
 		echo ":: skipped downloading (already exists) $TABLE"
 	else

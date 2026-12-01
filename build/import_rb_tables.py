@@ -56,7 +56,8 @@ def import_rb_tables(conn):
 
     tables = ['colors', 'part_categories', 'parts', 'part_relationships',
               'elements', 'minifigs', 'sets', 'inventories',
-              'inventory_minifigs', 'inventory_parts', 'inventory_sets']
+              'inventory_minifigs', 'inventory_parts', 'inventory_sets',
+              'color_mappings', 'part_mappings', 'set_mappings']
 
     for table in tables:
         import_table(table, conn)
