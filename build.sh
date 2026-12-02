@@ -7,21 +7,40 @@ if [[ $# -gt 1 || $# -eq 1 && "$1" != "-rbonly" ]]; then
 	exit 1
 fi
 
-which curl gzip python > /dev/null
+which curl python tar > /dev/null
 
 cd "$(dirname "$(readlink -f "$BASH_SOURCE")")"
-mkdir -p data
 
-TS="$(date +%s)"
+ARCHIVE=all_downloads.tar.gz
+if [[ -f "data/$ARCHIVE" ]]; then
+	echo ":: skipped downloading $ARCHIVE (already exists)"
+else
+	echo ":: downloading $ARCHIVE ..."
+	mkdir -p data
+	curl -fsSL -o "data/$ARCHIVE" "https://cdn.rebrickable.com/media/downloads/${ARCHIVE}?$(date +%s)"
+fi
 
-for TABLE in {themes,colors,parts,part_{categories,relationships},elements,sets,minifigs,inventories,inventory_{parts,sets,minifigs},{color,part,set}_mappings}.csv; do
-	if [[ -f data/$TABLE ]]; then
-		echo ":: skipped downloading (already exists) $TABLE"
-	else
-		echo ":: downloading $TABLE ..."
-		curl -s "https://cdn.rebrickable.com/media/downloads/${TABLE}.gz?${TS}" | gzip -cd > data/$TABLE
-	fi
-done
+echo ":: verifying archive contents ..."
+diff <(tar -tf "data/$ARCHIVE" | LC_ALL=C sort) - <<-EOF
+	color_mappings.csv
+	colors.csv
+	elements.csv
+	inventories.csv
+	inventory_minifigs.csv
+	inventory_parts.csv
+	inventory_sets.csv
+	minifigs.csv
+	part_categories.csv
+	part_mappings.csv
+	part_relationships.csv
+	parts.csv
+	set_mappings.csv
+	sets.csv
+	themes.csv
+EOF
+
+echo ":: extracting $ARCHIVE ..."
+tar -xf "data/$ARCHIVE" -C data
 
 echo ":: $(python -m sqlite3 --version)"
 

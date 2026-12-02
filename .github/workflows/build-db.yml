@@ -42,16 +42,18 @@ jobs:
         id: cachekey
         run: |
           set -xeu
-          KEY="RB Tables $(curl -Is "https://cdn.rebrickable.com/media/downloads/parts.csv.gz?$(date +%s)" \
+          KEY="RB Tables $(curl -sIL "https://cdn.rebrickable.com/media/downloads/all_downloads.tar.gz?$(date +%s)" \
             | grep -iPo '^last-modified:\s*\K[^\r]+' \
+            | tail -n1 \
             | tr -d , \
+            | grep . \
             || date --utc "+%Y%m%d%H")"
           echo "key=${KEY}" >> $GITHUB_OUTPUT
 
       - name: Set up cache for RB tables
         uses: actions/cache@v5
         with:
-          path: data/*.csv
+          path: data/all_downloads.tar.gz
           key: ${{ steps.cachekey.outputs.key }}
 
       - name: Build database
