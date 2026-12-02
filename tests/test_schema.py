@@ -16,9 +16,9 @@ def conn():
     conn.close()
 
 
-class TestSchema():
+class TestSchema:
     def executescript(self, conn, name):
-        with open(f'{SCHEMADIR}/{name}.sql', 'r') as file:
+        with open(f'{SCHEMADIR}/{name}.sql') as file:
             script = '\n'.join([line for line in file.readlines() if not line.startswith('.')])
             conn.executescript(script)
 

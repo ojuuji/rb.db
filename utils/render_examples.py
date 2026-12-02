@@ -14,7 +14,7 @@ def collect_examples(dir):
         sql = os.path.basename(path)
         out = ext = None
 
-        with open(path, 'r') as file:
+        with open(path) as file:
             for line in file:
                 if line.startswith(DESC_PREFIX):
                     desc.append(line.rstrip()[len(DESC_PREFIX):])

@@ -11,6 +11,9 @@ which curl python tar > /dev/null
 
 cd "$(dirname "$(readlink -f "$BASH_SOURCE")")"
 
+echo ":: linting ..."
+ruff check .
+
 ARCHIVE=all_downloads.tar.gz
 if [[ -f "data/$ARCHIVE" ]]; then
 	echo ":: skipped downloading $ARCHIVE (already exists)"
@@ -73,7 +76,7 @@ fi
 
 echo ":: running tests ..."
 
-PYTEST_ARGS=(-q --pylama)
+PYTEST_ARGS=(-q)
 [[ $# -ne 0 ]] && PYTEST_ARGS+=(-m 'not custom_schema')
 pytest "${PYTEST_ARGS[@]}"
 

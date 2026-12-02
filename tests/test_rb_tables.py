@@ -37,7 +37,7 @@ SELECT DISTINCT(part_material)
 '''
 
 
-class TestRbTables():
+class TestRbTables:
     """Various checks to ensure the docs are still relevant."""
 
     def test_minifigs_have_standard_parts(self, rbdb):

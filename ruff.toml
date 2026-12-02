@@ -1,0 +1,6 @@
+preview = true
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "N", "UP"]

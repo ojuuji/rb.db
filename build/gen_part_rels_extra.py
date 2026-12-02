@@ -30,7 +30,7 @@ def gen_part_rels_extra(conn):
     ws = re.compile(r'^#.*|^\s*$')
     rules_path = os.path.dirname(os.path.abspath(__file__)) + '/part_rels_extra_rules.txt'
     rules = []
-    with open(rules_path, 'r') as rules_file:
+    with open(rules_path) as rules_file:
         for rule_line in rules_file:
             rule_line = rule_line.rstrip()
             if not ws.fullmatch(rule_line):

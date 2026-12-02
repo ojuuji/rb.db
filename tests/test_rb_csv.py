@@ -3,7 +3,7 @@ import csv
 import pytest
 
 
-class TestCsv():
+class TestCsv:
     @pytest.mark.parametrize('table, headers', [
         ('colors', 'id,name,rgb,is_trans,num_parts,num_sets,y1,y2'),
         ('elements', 'element_id,part_num,color_id,design_id'),
@@ -22,6 +22,6 @@ class TestCsv():
         ('set_mappings', 'set_num,ext_system,ext_id'),
     ])
     def test_table_headers(self, table, headers):
-        with open(f'{DATADIR}/{table}.csv', 'r', encoding='utf-8') as f:
+        with open(f'{DATADIR}/{table}.csv', encoding='utf-8') as f:
             cf = csv.DictReader(f)
             assert ','.join(cf.fieldnames) == headers
