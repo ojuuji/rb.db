@@ -94,6 +94,29 @@ CREATE TABLE inventory_sets(
   quantity INTEGER NOT NULL
 ) STRICT;
 
+CREATE TABLE color_mappings(
+  id INTEGER NOT NULL REFERENCES colors(id),
+  ext_system TEXT NOT NULL CHECK(ext_system IN ('BL', 'BO', 'LE', 'LD')),
+  ext_id INTEGER NOT NULL,
+  ext_descr TEXT NOT NULL,
+  is_export_id INTEGER NOT NULL CHECK(is_export_id IN (0, 1)),
+  is_import_id INTEGER NOT NULL CHECK(is_import_id IN (0, 1))
+) STRICT;
+
+CREATE TABLE part_mappings(
+  part_num TEXT NOT NULL REFERENCES parts(part_num),
+  ext_system TEXT NOT NULL CHECK(ext_system IN ('BL', 'BO', 'LE', 'LD')),
+  ext_id TEXT NOT NULL,
+  is_export_id INTEGER NOT NULL CHECK(is_export_id IN (0, 1)),
+  is_import_id INTEGER NOT NULL CHECK(is_import_id IN (0, 1))
+) STRICT;
+
+CREATE TABLE set_mappings(
+  set_num TEXT NOT NULL REFERENCES set_nums(set_num),
+  ext_system TEXT NOT NULL CHECK(ext_system IN ('BS', 'BL', 'BO', 'LE', 'LD')),
+  ext_id TEXT NOT NULL
+) STRICT;
+
 /*
   Technical table to satisfy inventories.set_num foreign key constraint
 */

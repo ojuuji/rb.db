@@ -43,6 +43,18 @@ DROP TABLE IF EXISTS inventory_sets;
 DROP TABLE IF EXISTS inventory_sets_inventory_id_idx;
 DROP INDEX IF EXISTS inventory_sets_set_num_idx;
 
+DROP TABLE IF EXISTS color_mappings;
+DROP INDEX IF EXISTS color_mappings_id_ext_system_idx;
+DROP INDEX IF EXISTS color_mappings_ext_system_ext_id_idx;
+
+DROP TABLE IF EXISTS part_mappings;
+DROP INDEX IF EXISTS part_mappings_part_num_ext_system_idx;
+DROP INDEX IF EXISTS part_mappings_ext_system_ext_id_idx;
+
+DROP TABLE IF EXISTS set_mappings;
+DROP INDEX IF EXISTS set_mappings_set_num_ext_system_idx;
+DROP INDEX IF EXISTS set_mappings_ext_system_ext_id_idx;
+
 /*
   Technical table to satisfy inventories.set_num foreign key constraint
 */

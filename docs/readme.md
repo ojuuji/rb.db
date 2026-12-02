@@ -22,6 +22,9 @@
   - [inventory_parts](#inventory_parts)
   - [inventory_sets](#inventory_sets)
   - [set_nums](#set_nums)
+  - [color_mappings](#color_mappings)
+  - [part_mappings](#part_mappings)
+  - [set_mappings](#set_mappings)
 - [Custom Tables](#custom-tables)
   - [color_properties](#color_properties)
   - [similar_colors](#similar_colors)
@@ -417,11 +420,59 @@ It represents inventory, which includes this set, **not** the inventory of the s
 
 `quantity` is a number of these sets in the inventory.
 
+## color_mappings
+
+Columns: `id` (integer), `ext_system` (text), `ext_id` (integer), `ext_descr` (text), `is_export_id` (integer), `is_import_id` (integer).
+
+This maps between Rebrickable [`colors.id`](#colors) and an external system's ID number.
+
+The external systems are: `BL` BrickLink, `BO` BrickOwl, `LE` LEGO, `LD` LDraw.
+
+Example for converting from a Rebrickable color ID to a BrickLink color ID:
+
+```sql
+SELECT ext_id FROM color_mappings WHERE id = 15 AND ext_system = 'BL' AND is_export_id
+```
+
+Example for converting from a BrickLink color ID to a Rebrickable color ID:
+
+```sql
+SELECT id FROM color_mappings WHERE ext_id = 1 AND ext_system = 'BL' AND is_import_id
+```
+
+## part_mappings
+
+Columns: `part_num` (text), `ext_system` (text), `ext_id` (text), `is_export_id` (integer), `is_import_id` (integer).
+
+This maps between Rebrickable [`parts.part_num`](#parts) and an external system's part number.
+
+The external systems are: `BL` BrickLink, `BO` BrickOwl, `LE` LEGO, `LD` LDraw.
+
+Example for converting from a Rebrickable part number to a BrickLink part number:
+
+```sql
+SELECT ext_id FROM part_mappings WHERE part_num = '11153' AND ext_system = 'BL' AND is_export_id
+```
+
+Example for converting from a BrickLink part number to a Rebrickable part number:
+
+```sql
+SELECT part_num FROM part_mappings WHERE ext_id = '61678' AND ext_system = 'BL' AND is_import_id
+```
+
+## set_mappings
+
+Columns: `set_num` (text), `ext_system` (text), `ext_id` (text).
+
+This maps between Rebrickable [`sets.set_num`](#sets) (or [`minifigs.fig_num`](#minifigs)) and an external system's set number.
+
+The external systems are: `BS` Brickset, `BL` BrickLink, `BO` BrickOwl, `LE` LEGO, `LD` LDraw.
+
 ## set_nums
 
 Columns: `set_num` (text, primary key).
 
-This is "technical" table whose sole purpose is to satisfy foreign key constraint for [`inventories.set_num`](#inventories) column.
+This is "technical" table whose sole purpose is to satisfy foreign key constraint for [`inventories.set_num`](#inventories) and [`set_mappings.set_num`](#set_mappings) columns.
 
 `inventories.set_num` column may contain either `sets.set_num` or `minifigs.fig_num` but foreign key cannot reference two columns. So both these columns are combined in `set_nums` table using triggers and `inventories.set_num` references only `set_nums.set_num`.
 
