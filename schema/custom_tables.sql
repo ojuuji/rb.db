@@ -111,5 +111,5 @@ CREATE TABLE rb_db_lov(
   value TEXT NOT NULL
 ) STRICT;
 
-INSERT INTO rb_db_lov VALUES('schema_version', '8');
+INSERT INTO rb_db_lov VALUES('schema_version', '9');
 INSERT INTO rb_db_lov VALUES('data_timestamp', strftime('%s', 'now'));

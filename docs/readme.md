@@ -21,10 +21,10 @@
   - [inventory_minifigs](#inventory_minifigs)
   - [inventory_parts](#inventory_parts)
   - [inventory_sets](#inventory_sets)
-  - [set_nums](#set_nums)
   - [color_mappings](#color_mappings)
   - [part_mappings](#part_mappings)
   - [set_mappings](#set_mappings)
+  - [set_nums](#set_nums)
 - [Custom Tables](#custom-tables)
   - [color_properties](#color_properties)
   - [similar_colors](#similar_colors)
@@ -80,13 +80,15 @@ This is why the import scripts import tables directly instead of relying on `.im
 
 ## Changelog
 
-Current [schema version](#rb_db_lov) is **8**.
+Current [schema version](#rb_db_lov) is **9**.
 
-Last modified on 16-Feb-2025 due to a change in Rebrickable tables: four new columns (`num_parts`, `num_sets`, `y1`, `y2`) were added to the [`colors`](#colors) table.
+Updated on 02-Dec-2026: added three new tables ([`color_mappings`](#color_mappings), [`part_mappings`](#part_mappings), [`set_mappings`](#set_mappings)).
 
 <details>
 
 <summary>Older changes</summary>
+
+<p>v8: [16-Feb-2025] added four columns (<code>num_parts</code>, <code>num_sets</code>, <code>y1</code>, <code>y2</code>) to the <code><a href="#colors">colors</a></code> table.</p>
 
 <p>v7: [22-Jun-2024] added view <code><a href="#color_stats">color_stats</a></code> and merged views <code>part_[color_]images</code> with <code>part_[color_]stats</code>.</p>
 
