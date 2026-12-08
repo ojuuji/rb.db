@@ -2,7 +2,7 @@
 
 This repository ultimately generates an SQLite database file containing tables from [Rebrickable Downloads](https://rebrickable.com/downloads/) and a few custom tables and views, non-trivially generated from them.
 
-Database documentation is best read on GitHub Pages: [https://ojuuji.github.io/rb.db/](https://ojuuji.github.io/rb.db/).
+Documentation: [https://rbdb.ojuuji.com](https://rbdb.ojuuji.com).
 
 ## How to Build
 
@@ -35,7 +35,7 @@ pip install -r requirements.txt
 ./build.sh
 ```
 
-Or instead of `./build.sh` run `./build.sh -rbonly` if you want to generate `rb.db` containing only [Rebrickable tables](https://ojuuji.github.io/rb.db/#rebrickable-tables) without [custom tables](https://ojuuji.github.io/rb.db/#custom-tables).
+Or instead of `./build.sh` run `./build.sh -rbonly` if you want to generate `rb.db` containing only [Rebrickable tables](https://rbdb.ojuuji.com/#rebrickable-tables) without [custom tables](https://rbdb.ojuuji.com/#custom-tables).
 
 On Windows you might have better luck with `py -m venv .venv` command instead of `python -m venv .venv`. Also use `source .venv/Scripts/activate` instead of `source .venv/bin/activate`.
 
