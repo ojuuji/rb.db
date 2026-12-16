@@ -36,6 +36,29 @@ SELECT DISTINCT(part_material)
  ORDER BY 1
 '''
 
+SQL_SET_MINIFIG_IMAGES = '''
+SELECT img_url
+  FROM sets
+ WHERE img_url IS NOT NULL
+ UNION ALL
+SELECT img_url
+  FROM minifigs
+ WHERE img_url IS NOT NULL
+'''
+
+SQL_SET_MINIFIG_IMAGE_URL_FORMAT = rf'''
+SELECT img_url
+  FROM ({SQL_SET_MINIFIG_IMAGES})
+ WHERE img_url NOT REGEXP '^https://cdn\.rebrickable\.com/media/sets/[^/]+/\d+\.jpg$'
+'''
+
+SQL_SET_MINIFIG_IMAGE_DUPES = f'''
+SELECT img_url
+  FROM ({SQL_SET_MINIFIG_IMAGES})
+ GROUP BY basename(img_url)
+HAVING count(*) > 1
+'''
+
 
 class TestRbTables:
     """Various checks to ensure the docs are still relevant."""
@@ -79,3 +102,9 @@ class TestRbTables:
             "Rubber",
         ]
         assert materials == expected
+
+    def test_sets_and_minifigs_image_url_format(self, rbdb):
+        assert [] == rbdb.execute(SQL_SET_MINIFIG_IMAGE_URL_FORMAT).fetchall()
+
+    def test_sets_and_minifigs_share_image_id_pool(self, rbdb):
+        assert [] == rbdb.execute(SQL_SET_MINIFIG_IMAGE_DUPES).fetchall()

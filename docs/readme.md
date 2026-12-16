@@ -80,13 +80,15 @@ This is why the import scripts import tables directly instead of relying on `.im
 
 ## Changelog
 
-Current [schema version](#rb_db_lov) is **9**.
+Current [schema version](#rb_db_lov) is **10**.
 
-Updated on 02-Dec-2026: added three new tables ([`color_mappings`](#color_mappings), [`part_mappings`](#part_mappings), [`set_mappings`](#set_mappings)).
+Updated on 16-Dec-2026: updated the [`minifigs.img_url`](#minifigs) and [`sets.img_url`](#sets) constraints for the new Rebrickable image URL format and made both columns nullable.
 
 <details>
 
 <summary>Older changes</summary>
+
+<p>v9: [02-Dec-2026] added three new tables (<code><a href="#color_mappings">color_mappings</a></code>, <code><a href="#part_mappings">part_mappings</a></code>, <code><a href="#set_mappings">set_mappings</a></code>).</p>
 
 <p>v8: [16-Feb-2025] added four columns (<code>num_parts</code>, <code>num_sets</code>, <code>y1</code>, <code>y2</code>) to the <code><a href="#colors">colors</a></code> table.</p>
 
@@ -328,7 +330,7 @@ This table is not referenced by other tables in the schema.
 
 This table lists [minifigs](https://rebrickable.com/help/minifigs-standards/). Unlike it may seem, minifig is not necessarily a derivative of torso+legs. Some minifigs are made of regular parts, for example, [fig-014490](https://rebrickable.com/minifigs/fig-014490/).
 
-Columns: `fig_num` (text, primary key), `name` (text), `num_parts` (integer), `img_url` (text).
+Columns: `fig_num` (text, primary key), `name` (text), `num_parts` (integer), `img_url` (text, nullable).
 
 `fig_num` is an id unique for each minifig. Referenced by [`inventory_minifigs.fig_num`](#inventory_minifigs), and by [`inventories.set_num`](#inventories) trough [`set_nums`](#set_nums) table.
 
@@ -338,11 +340,11 @@ All `fig_num` values follow this format: `fig-NNNNNN`, i.e. 6 decimal digits pre
 
 `num_parts` is the number of parts in the minifig inventory. For the info, some minifigs have 100+ parts, for example, 141 in [fig-014675](https://rebrickable.com/minifigs/fig-014675/).
 
-`img_url` is the minifig image URL. As for now, _every_ `img_url` follows this format: `https://cdn.rebrickable.com/media/sets/<fig_num>.jpg`. So, for example, when embedding a subset of the database, `img_url` can be omitted to reduce data size.
+`img_url` is the minifig image URL, or `NULL` if the minifig has no image. When non-`NULL`, it always starts with `'https://cdn.rebrickable.com/media/sets/<fig_num>/'`.
 
 ## sets
 
-Columns: `set_num` (text, primary key), `name` (text), `year` (integer), `theme_id` (integer), `num_parts` (integer), `img_url` (text).
+Columns: `set_num` (text, primary key), `name` (text), `year` (integer), `theme_id` (integer), `num_parts` (integer), `img_url` (text, nullable).
 
 `set_num` is an id unique for each set. Referenced by [`inventory_sets.set_num`](#inventory_sets), and by [`inventories.set_num`](#inventories) trough [`set_nums`](#set_nums) table.
 
@@ -356,7 +358,9 @@ Columns: `set_num` (text, primary key), `name` (text), `year` (integer), `theme_
 
 If the set includes other sets, for example [K4515-1](https://rebrickable.com/sets/K4515-1/), then parts from them are not counted in `num_parts` of the main set.
 
-`img_url` is the image URL of the set. As for now, _every_ `img_url` follows this format: `https://cdn.rebrickable.com/media/sets/<set_num_LOWERCASE>.jpg` (note, `set_num` must be in lowercase otherwise URL results in HTTP 404). So, for example, when embedding a subset of the database, `img_url` can be omitted to reduce data size.
+`img_url` is the set image URL, or `NULL` if the set has no image. When non-`NULL`, it always starts with `'https://cdn.rebrickable.com/media/sets/<set_num_LOWERCASE>/'`.
+
+In fact, image URLs for both sets and minifigs follow the format `'https://cdn.rebrickable.com/media/sets/<set_or_fig_num>/<id>.jpg'`, where `<id>` is a number, and share the same pool of IDs.
 
 ## inventories
 
@@ -400,7 +404,7 @@ Columns: `inventory_id` (integer), `part_num` (text), `color_id` (integer), `qua
 
 `is_spare` is a `0`/`1` flag indicating if this is a spare part. Currently minifig inventories never have spare parts. Only the set inventories may have spare parts, including spare parts for minifigs from these sets. Thus, a situation is possible when the set inventory contains spare part that is unique to this inventory (i.e. it is only used in minifig which has its own inventory).
 
-`img_url` is the part image URL. When not `NULL` it always starts with `'https://cdn.rebrickable.com/media/parts/'`.
+`img_url` is the part image URL, or `NULL` if the part has no image. When non-`NULL`, it always starts with `'https://cdn.rebrickable.com/media/parts/'`.
 
 As for now, this `img_url` is the most reliable way to get an image URL for a given `part_num`+`color_id`, so `img_url` in [`part_color_stats`](#part_color_stats) and [`part_stats`](#part_stats) is based on it.
 
