@@ -1,4 +1,4 @@
-# rb.db ![build status](https://github.com/ojuuji/rb.db/actions/workflows/build-db.yml/badge.svg)
+# rb.db [![build](https://img.shields.io/github/actions/workflow/status/ojuuji/rb.db/schedule.yml?label=build&logo=github)](https://github.com/ojuuji/rb.db/actions/workflows/schedule.yml)
 
 This repository ultimately generates an SQLite database file containing tables from [Rebrickable Downloads](https://rebrickable.com/downloads/) and a few custom tables and views, non-trivially generated from them.
 
